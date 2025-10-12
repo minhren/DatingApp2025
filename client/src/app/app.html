@@ -1,2 +1,9 @@
 <app-nav />
-<app-home />
+//判断当前路由是否为首页,如果不是首页,则添加外边距和居中样式，使用ngClass方式
+<!-- <div [ngClass]="{'mt-24 container mx-auto': ! (router.url === '/' ) }">
+    <router-outlet />
+</div> -->
+//等同于上面的方式，但更简洁，但不使用ngClass方式
+<div [class.mt-24]="router.url !=='/'" [class.container]="router.url !=='/'" [class.mx-auto]="router.url !=='/'">
+    <router-outlet />
+</div>
